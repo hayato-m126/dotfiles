@@ -6,7 +6,8 @@ is_link_to() {
   [[ -L "$2" && "$2" -ef "$1" ]]
 }
 
-if [[ "$OSTYPE" == "msys"* ]]; then
+# Git for Windows can report OSTYPE=cygwin even though it uses MSYS.
+if [[ "$OSTYPE" == msys* || ( "$OSTYPE" == cygwin* && "$(uname -o)" == Msys ) ]]; then
   export MSYS=winsymlinks:nativestrict
 
   # Test replacement of an existing file, not just creation at a new path.
