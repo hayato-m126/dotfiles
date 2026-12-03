@@ -94,6 +94,7 @@ hwclock
 hwmon
 iloc
 infocmp
+inputrc
 insertafter
 isna
 isnot
@@ -170,6 +171,7 @@ pciutils
 peazip
 pgadmin
 picocom
+pipefail
 pipx
 poolclass
 psycopg
