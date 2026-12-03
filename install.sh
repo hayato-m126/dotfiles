@@ -1,7 +1,19 @@
 #!/bin/bash
 
+SCRIPT_DIR=$(cd -- "$(dirname -- "$0")" && pwd) || exit 1
+
 if [[ "$OSTYPE" == "msys"* ]]; then
   export MSYS=winsymlinks:nativestrict
+
+  # Git Bash can report success after copying if strict mode is ignored.
+  symlink_check_dir=$(mktemp -d "$HOME/.dotfiles-symlink.XXXXXX") || exit 1
+  symlink_check_status=0
+  if ! ln -s -- "$SCRIPT_DIR/install.sh" "$symlink_check_dir/link" || [[ ! -L "$symlink_check_dir/link" ]]; then
+    echo "Error: Git Bash could not create a symbolic link. Enable Windows Developer Mode or run Git Bash as Administrator, then try again." >&2
+    symlink_check_status=1
+  fi
+  rm -f -- "$symlink_check_dir/link" && rmdir -- "$symlink_check_dir" || exit 1
+  (( symlink_check_status == 0 )) || exit 1
 fi
 
 mkdir -p ~/.config/cspell/dictionaries
@@ -12,14 +24,13 @@ mkdir -p ~/.config/mise
 mkdir -p ~/.ros
 mkdir -p ~/.ssh/conf.d
 
-SCRIPT_DIR=$(cd $(dirname $0); pwd)
-
-cd ${SCRIPT_DIR}/HOME
+cd "$SCRIPT_DIR/HOME" || exit 1
 for file in `find . -type f` ; do
   # escape . and /, replace ./ to ""
   relative_path=`echo $file | sed s@\.\/@@`
   # echo ${HOME}/$relative_path
-  ln -snfv `realpath $file` ${HOME}/$relative_path
+  source_path=$(realpath -- "$file") || exit 1
+  ln -snfv -- "$source_path" "$HOME/$relative_path" || exit 1
 done
 
 if [[ "$OSTYPE" == "darwin"* ]]; then

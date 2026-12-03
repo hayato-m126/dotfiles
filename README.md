@@ -15,8 +15,9 @@ Repository for managing configuration files
 
 ### Windows (Git Bash)
 
-Creating symbolic links with `ln -s` requires elevated privileges, so run `install.sh` from a Git Bash launched as Administrator.
-(Elevated privileges are only needed when `install.sh` must be re-run, e.g. after adding new config files. Regular editing of config files works fine without elevation.)
+For a normal Git Bash session, enable [Developer Mode](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode) in Windows Settings, then run `./install.sh`. Alternatively, run Git Bash as Administrator if your Windows policy grants administrators permission to create symbolic links.
+
+`install.sh` requests native Windows symbolic links and checks that Git Bash creates a link rather than a copy before installing any configuration files. These permissions are only needed when running the installer, not when editing files through existing links.
 
 ## reference
 
