@@ -2,20 +2,27 @@
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "$0")" && pwd) || exit 1
 
+is_link_to() {
+  [[ -L "$2" && "$2" -ef "$1" ]]
+}
+
 if [[ "$OSTYPE" == "msys"* ]]; then
   export MSYS=winsymlinks:nativestrict
 
-  # Git Bash can report success after copying if strict mode is ignored.
+  # Test replacement of an existing file, not just creation at a new path.
   symlink_check_dir=$(mktemp -d "$HOME/.dotfiles-symlink.XXXXXX") || exit 1
+  symlink_check_link="$symlink_check_dir/link"
   symlink_check_status=0
-  if ! ln -s -- "$SCRIPT_DIR/install.sh" "$symlink_check_dir/link"; then
+  if ! touch -- "$symlink_check_link"; then
+    symlink_check_status=1
+  elif ! ln -snf -- "$SCRIPT_DIR/install.sh" "$symlink_check_link"; then
     echo "Error: Git Bash could not create a symbolic link. If Windows Developer Mode is off, open Git Bash with 'Run as administrator' and try again." >&2
     symlink_check_status=1
-  elif [[ ! -L "$symlink_check_dir/link" ]]; then
-    echo "Error: ln reported success but did not create a symbolic link. Run 'type -a ln' to check that Git Bash is using the ln bundled with Git for Windows." >&2
+  elif ! is_link_to "$SCRIPT_DIR/install.sh" "$symlink_check_link"; then
+    echo "Error: ln reported success but did not create the expected symbolic link. Run 'type -a ln' to check that Git Bash is using the ln bundled with Git for Windows." >&2
     symlink_check_status=1
   fi
-  rm -f -- "$symlink_check_dir/link" && rmdir -- "$symlink_check_dir" || exit 1
+  rm -f -- "$symlink_check_link" && rmdir -- "$symlink_check_dir" || exit 1
   (( symlink_check_status == 0 )) || exit 1
 fi
 
@@ -33,7 +40,13 @@ for file in `find . -type f` ; do
   relative_path=`echo $file | sed s@\.\/@@`
   # echo ${HOME}/$relative_path
   source_path=$(realpath -- "$file") || exit 1
-  ln -snfv -- "$source_path" "$HOME/$relative_path" || exit 1
+  destination="$HOME/$relative_path"
+  ln -snf -- "$source_path" "$destination" || exit 1
+  if ! is_link_to "$source_path" "$destination"; then
+    printf 'Error: %s is not a symbolic link to %s.\n' "$destination" "$source_path" >&2
+    exit 1
+  fi
+  printf "'%s' -> '%s'\n" "$destination" "$source_path"
 done
 
 if [[ "$OSTYPE" == "darwin"* ]]; then

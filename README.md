@@ -17,9 +17,9 @@ Repository for managing configuration files
 
 With Developer Mode off, open **Git Bash** using **Run as administrator** and run `./install.sh` from the repository. This requires Windows policy to grant administrators permission to create symbolic links. To run the installer without elevation, enable [Developer Mode](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode) in Windows Settings.
 
-`install.sh` requests native Windows symbolic links and checks that Git Bash creates a link rather than a copy before installing any configuration files. These permissions are only needed when running the installer, not when editing files through existing links.
+`install.sh` requests native Windows symbolic links, tests replacing an existing file before installing, and checks that each installed link points to its source. These permissions are only needed when running the installer, not when editing files through existing links.
 
-If an earlier run copied your configuration files, back up any local edits before rerunning the installer. To check a link after installation, run `ls -l ~/.bashrc` in Git Bash and look for `->` followed by the target path.
+Back up any local edits before rerunning the installer. To check a file before and after saving it, run `readlink -- "$HOME/.jjconfig.toml"` in Git Bash and compare the target with the checkout you expect to change. If the link disappears only after saving, your editor replaced it; edit `HOME/.jjconfig.toml` in the checkout directly instead.
 
 ## reference
 
