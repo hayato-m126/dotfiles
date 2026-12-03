@@ -1,6 +1,7 @@
 #!/bin/bash
 
-if [[ "$OSTYPE" == "msys"* ]]; then
+# Git for Windows can report OSTYPE=cygwin even though it uses MSYS.
+if [[ "$OSTYPE" == msys* || ( "$OSTYPE" == cygwin* && "$(uname -o)" == Msys ) ]]; then
   export MSYS=winsymlinks:nativestrict
 fi
 
@@ -19,7 +20,7 @@ for file in `find . -type f` ; do
   # escape . and /, replace ./ to ""
   relative_path=`echo $file | sed s@\.\/@@`
   # echo ${HOME}/$relative_path
-  ln -snfv `realpath $file` ${HOME}/$relative_path
+  ln -snfv `realpath $file` ${HOME}/$relative_path || exit 1
 done
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
