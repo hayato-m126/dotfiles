@@ -8,8 +8,11 @@ if [[ "$OSTYPE" == "msys"* ]]; then
   # Git Bash can report success after copying if strict mode is ignored.
   symlink_check_dir=$(mktemp -d "$HOME/.dotfiles-symlink.XXXXXX") || exit 1
   symlink_check_status=0
-  if ! ln -s -- "$SCRIPT_DIR/install.sh" "$symlink_check_dir/link" || [[ ! -L "$symlink_check_dir/link" ]]; then
-    echo "Error: Git Bash could not create a symbolic link. Enable Windows Developer Mode or run Git Bash as Administrator, then try again." >&2
+  if ! ln -s -- "$SCRIPT_DIR/install.sh" "$symlink_check_dir/link"; then
+    echo "Error: Git Bash could not create a symbolic link. If Windows Developer Mode is off, open Git Bash with 'Run as administrator' and try again." >&2
+    symlink_check_status=1
+  elif [[ ! -L "$symlink_check_dir/link" ]]; then
+    echo "Error: ln reported success but did not create a symbolic link. Run 'type -a ln' to check that Git Bash is using the ln bundled with Git for Windows." >&2
     symlink_check_status=1
   fi
   rm -f -- "$symlink_check_dir/link" && rmdir -- "$symlink_check_dir" || exit 1
