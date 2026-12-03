@@ -19,7 +19,7 @@ With Developer Mode off, open **Git Bash** using **Run as administrator** and ru
 
 `install.sh` requests native Windows symbolic links, tests replacing an existing file before installing, and checks that each installed link points to its source. These permissions are only needed when running the installer, not when editing files through existing links.
 
-Back up any local edits before rerunning the installer. To check a file before and after saving it, run `readlink -- "$HOME/.jjconfig.toml"` in Git Bash and compare the target with the checkout you expect to change. If the link disappears only after saving, your editor replaced it; edit `HOME/.jjconfig.toml` in the checkout directly instead.
+Back up any local edits before rerunning the installer. To check a file before and after saving it, run `ls -ld -- "$HOME/.bashrc"` in Git Bash (substitute the file you changed). A symbolic link has an `l` at the start of the listing and shows its target after `->`. If saving turns the link into a regular file, edit the corresponding file in the repository directly instead.
 
 ## reference
 
