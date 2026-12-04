@@ -34,7 +34,9 @@ clangd
 CLSID
 colcon
 colorlog
+compatdecls
 containerd
+coredump
 cpptools
 cprint
 cpython
