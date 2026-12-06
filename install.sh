@@ -12,6 +12,7 @@ mkdir -p ~/.config/herdr
 mkdir -p ~/.config/mise
 mkdir -p ~/.ros
 mkdir -p ~/.ssh/conf.d
+mkdir -p ~/.local/bin
 
 SCRIPT_DIR=$(cd $(dirname $0); pwd)
 
