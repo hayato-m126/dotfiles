@@ -19,7 +19,7 @@ elif [[ "$OSTYPE" == "msys"* ]]; then
 fi
 
 if [[ -d /run/WSL ]]; then
-    export BROWSER="'/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'"
+    export BROWSER="$HOME/.local/bin/wsl_browser.sh"
 fi
 
 source "$HOME/.bash_aliases"
