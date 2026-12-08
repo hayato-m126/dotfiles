@@ -37,6 +37,7 @@ colorlog
 compatdecls
 containerd
 coredump
+cpptest
 cpptools
 cprint
 cpython
