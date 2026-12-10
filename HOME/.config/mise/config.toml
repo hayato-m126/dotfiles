@@ -13,12 +13,14 @@ herdr = "latest"
 jq = "latest"
 jujutsu = "latest"
 node = "26"
-packer = "latest"
+packer = "1.16.3"
 pnpm = "latest"
 ripgrep = "latest"
-terraform = "latest"
+terraform = "1.17.3"
 usage = "latest"
 yq = "latest"
+
+# https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
 
 [settings]
 idiomatic_version_file_enable_tools = ["python"]
