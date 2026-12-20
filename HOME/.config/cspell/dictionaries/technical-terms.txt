@@ -30,6 +30,7 @@ buildkit
 buildx
 byobu
 bzlmod
+casefold
 ccache
 clangd
 CLSID
@@ -152,6 +153,7 @@ nativestrict
 ncdu
 nemo
 netrc
+NFKC
 nistp
 NKCSG
 nloc
