@@ -103,7 +103,6 @@ isna
 isnot
 isort
 iterrows
-jjui
 keepassxc
 keybind
 keybinds
