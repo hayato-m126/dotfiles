@@ -1,6 +1,7 @@
 acados
 activitywatch
 Adwaita
+apng
 appdir
 APTURL
 archiver
@@ -189,6 +190,7 @@ qnxuser
 qualname
 raspi
 RCUTILS
+referer
 remotehub
 repr
 rerere
