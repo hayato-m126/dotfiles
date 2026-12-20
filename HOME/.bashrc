@@ -19,7 +19,7 @@ elif [[ "$OSTYPE" == "msys"* ]]; then
 fi
 
 if [[ -d /run/WSL ]]; then
-    export BROWSER="$HOME/.local/bin/wsl_browser.sh"
+    export BROWSER="$HOME/.local/bin/wsl-browser"
 fi
 
 source "$HOME/.bash_aliases"
