@@ -1,0 +1,3 @@
+- 日本語で回答する
+- gitで管理されているリポジトリで変更を行った場合、コミットまで行う
+- コミットメッセージは英語で記載し、[Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) に従う

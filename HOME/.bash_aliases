@@ -1,9 +1,6 @@
 alias bazel="bazelisk"
-alias c="code ."
 alias dce="devcontainer exec --workspace-folder . --config"
 alias dcu="devcontainer up --workspace-folder . --dotfiles-repository https://github.com/hayato-m126/dotfiles --dotfiles-target-path ~/.dotfiles --dotfiles-install-command install.sh --config"
-alias g="git"
-alias gb="git branch"
 alias gdb="git branch | xargs git branch -D"
 alias gds="git submodule deinit -f -all"
 alias gf="git fetch --all --prune"
@@ -17,11 +14,4 @@ alias gsd="git submodule deinit -f --all"
 alias gsi="git submodule update --init --recursive"
 alias jd="jj desc -m"
 alias jgp="jj git push -b"
-alias p="pre-commit run -a"
 alias untaz="tar -I zstd -xvf"
-alias log-vmstat="nohup vmstat -t -n 5 > vmstat_$(date +%Y%m%d_%H%M%S_%N).log 2>&1 &"
-alias stop-vmstat="pkill -f 'vmstat -t'"
-
-if [[ -d /run/WSL ]]; then
-  alias wslc="wslc.exe"
-fi
