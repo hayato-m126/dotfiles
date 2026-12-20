@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# cspell:ignore toplevel
+config_home=$(cd -- "${1:-$HOME}" && pwd)
+repo_root=$(git rev-parse --show-toplevel)
+cd -- "$repo_root"
+
+configs=(
+    '.editorconfig:.editorconfig'
+    '.config/markdownlint/.markdownlint.yaml:.markdownlint.yaml'
+    '.config/pre-commit/common.yaml:.pre-commit-config.yaml'
+    '.config/ruff/ruff.toml:.ruff-base.toml'
+    '.config/yamllint/config:.yamllint.yaml'
+)
+
+for config in "${configs[@]}"; do
+    source_file="$config_home/${config%%:*}"
+    target_file=${config#*:}
+    if [[ ! -f $source_file ]]; then
+        printf 'Missing lint configuration: %s\n' "$source_file" >&2
+        exit 1
+    fi
+    if [[ -e $target_file && ! -L $target_file ]]; then
+        printf 'Cannot replace an existing file or directory: %s/%s\n' "$repo_root" "$target_file" >&2
+        exit 1
+    fi
+done
+
+for config in "${configs[@]}"; do
+    ln -sfn -- "$config_home/${config%%:*}" "${config#*:}"
+done
