@@ -9,7 +9,11 @@ mkdir -p ~/.config/cspell/dictionaries
 mkdir -p ~/.config/ghostty
 mkdir -p ~/.config/git
 mkdir -p ~/.config/herdr
+mkdir -p ~/.config/markdownlint
 mkdir -p ~/.config/mise
+mkdir -p ~/.config/pre-commit
+mkdir -p ~/.config/ruff
+mkdir -p ~/.config/yamllint
 mkdir -p ~/.ros
 mkdir -p ~/.ssh/conf.d
 mkdir -p ~/.local/bin
