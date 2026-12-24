@@ -5,6 +5,8 @@ if [[ "$OSTYPE" == msys* || ( "$OSTYPE" == cygwin* && "$(uname -o)" == Msys ) ]]
   export MSYS=winsymlinks:nativestrict
 fi
 
+mkdir -p ~/.claude
+mkdir -p ~/.codex
 mkdir -p ~/.config/cspell/dictionaries
 mkdir -p ~/.config/ghostty
 mkdir -p ~/.config/git
@@ -14,9 +16,9 @@ mkdir -p ~/.config/mise
 mkdir -p ~/.config/pre-commit
 mkdir -p ~/.config/ruff
 mkdir -p ~/.config/yamllint
+mkdir -p ~/.local/bin
 mkdir -p ~/.ros
 mkdir -p ~/.ssh/conf.d
-mkdir -p ~/.local/bin
 
 SCRIPT_DIR=$(cd $(dirname $0); pwd)
 
