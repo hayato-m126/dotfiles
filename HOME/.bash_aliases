@@ -1,3 +1,4 @@
+alias ald="az login --allow-no-subscriptions --use-device-code"
 alias bazel="bazelisk"
 alias dce="devcontainer exec --workspace-folder . --config"
 alias dcu="devcontainer up --workspace-folder . --dotfiles-repository https://github.com/hayato-m126/dotfiles --dotfiles-target-path ~/.dotfiles --dotfiles-install-command install.sh --config"
