@@ -1,8 +1,10 @@
 [tools]
 actionlint = "latest"
+antigravity-cli = "latest"
 aws-cli = { version = "latest", symlink_bins = "true" }
 bat = "latest"
 bazelisk = "latest"
+claude = "latest"
 codex = "latest"
 copilot = "latest"
 fd = "latest"
