@@ -14,6 +14,12 @@ configs=(
     '.config/yamllint/config:.yamllint.yaml'
 )
 
+if [[ -L .gitignore || (-e .gitignore && ! -f .gitignore) ]]; then
+    printf 'Cannot update .gitignore: not a regular file: %s/.gitignore\n' "$repo_root" >&2
+    exit 1
+fi
+
+missing_ignores=()
 for config in "${configs[@]}"; do
     source_file="$config_home/${config%%:*}"
     target_file=${config#*:}
@@ -25,7 +31,30 @@ for config in "${configs[@]}"; do
         printf 'Cannot replace an existing file or directory: %s/%s\n' "$repo_root" "$target_file" >&2
         exit 1
     fi
+
+    # Match .gitignore:<line>:<pattern> only for rules that exclude the link.
+    match=$(git check-ignore -v --no-index -- "$target_file") || [[ $? == 1 ]]
+    if [[ ! $match =~ ^\.gitignore:[0-9]+:[^!] ]]; then
+        missing_ignores+=("/$target_file")
+    fi
 done
+
+if ((${#missing_ignores[@]} > 0)); then
+    newline=$'\n'
+    if [[ -s .gitignore ]]; then
+        if [[ $(head -n 1 .gitignore) == *$'\r' ]]; then
+            newline=$'\r\n'
+        fi
+        if [[ -n $(tail -c 1 .gitignore) ]]; then
+            printf '%s' "$newline" >>.gitignore
+        fi
+    else
+        printf '# Links created by setup-lint\n' >>.gitignore
+    fi
+    for entry in "${missing_ignores[@]}"; do
+        printf '%s%s' "$entry" "$newline"
+    done >>.gitignore
+fi
 
 for config in "${configs[@]}"; do
     ln -sfn -- "$config_home/${config%%:*}" "${config#*:}"
