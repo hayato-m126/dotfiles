@@ -8,6 +8,7 @@ fi
 mkdir -p ~/.claude
 mkdir -p ~/.codex
 mkdir -p ~/.config/cspell/dictionaries
+mkdir -p ~/.config/gh
 mkdir -p ~/.config/ghostty
 mkdir -p ~/.config/git
 mkdir -p ~/.config/herdr
