@@ -1,6 +1,7 @@
 [tools]
 1password-cli = "latest"
 actionlint = "latest"
+age = "latest"
 bat = "latest"
 bazelisk = "latest"
 claude = "latest"
@@ -22,3 +23,4 @@ yq = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["python"]
+experimental = true
