@@ -1,13 +1,11 @@
 [tools]
 actionlint = "latest"
-aws-cli = { version = "latest", symlink_bins = "true" }
 bat = "latest"
 bazelisk = "latest"
 claude = "latest"
 codex = "latest"
 fd = "latest"
 fzf = "latest"
-gcloud = "latest"
 gdu = "latest"
 ghq = "latest"
 github-cli = "latest"
