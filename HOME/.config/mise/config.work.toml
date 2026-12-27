@@ -1,0 +1,8 @@
+[tools]
+aws-cli = { version = "latest", symlink_bins = "true" }
+copilot = "latest"
+gcloud = "latest"
+packer = "1.16.3"
+terraform = "1.17.3"
+
+# https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk

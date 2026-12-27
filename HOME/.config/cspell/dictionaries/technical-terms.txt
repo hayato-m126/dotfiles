@@ -143,6 +143,7 @@ mcap
 medo
 microsoftonline
 minicom
+miserc
 miterlimit
 mitmdump
 mktemp
