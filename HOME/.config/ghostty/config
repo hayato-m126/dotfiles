@@ -18,3 +18,7 @@ cursor-color = aaaaaa
 
 # https://github.com/ghostty-org/ghostty/discussions/11973
 resize-overlay = never
+
+# settings for filer
+window-inherit-working-directory = false
+working-directory = inherit
