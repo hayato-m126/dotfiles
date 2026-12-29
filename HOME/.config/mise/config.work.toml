@@ -1,5 +1,7 @@
 [tools]
 aws-cli = { version = "latest", symlink_bins = "true" }
+claude = "latest"
+codex = "latest"
 copilot = "latest"
 gcloud = "latest"
 packer = "1.16.3"
