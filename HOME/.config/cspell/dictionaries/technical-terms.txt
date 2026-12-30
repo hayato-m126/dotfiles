@@ -1,5 +1,6 @@
 acados
 ACPI
+acpica
 activitywatch
 Adwaita
 apng
@@ -27,6 +28,7 @@ biomejs
 blesh
 blockinfile
 boto3
+buildenv
 buildkit
 buildx
 byobu
@@ -153,9 +155,11 @@ mktemp
 momentics
 moto
 mozc
+mtools
 Muhenkan
 muxer
 mxfile
+NASM
 nativestrict
 ncdu
 nemo
