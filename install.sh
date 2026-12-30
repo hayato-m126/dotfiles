@@ -17,6 +17,7 @@ mkdir -p ~/.config/mise
 mkdir -p ~/.config/pre-commit
 mkdir -p ~/.config/ruff
 mkdir -p ~/.config/yamllint
+mkdir -p ~/.gemini
 mkdir -p ~/.local/bin
 mkdir -p ~/.ros
 mkdir -p ~/.ssh/conf.d
