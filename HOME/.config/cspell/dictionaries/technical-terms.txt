@@ -1,4 +1,5 @@
 acados
+ACPI
 activitywatch
 Adwaita
 apng
@@ -57,6 +58,7 @@ deepl
 defaultbranch
 deinit
 devcontainers
+devenv
 direnv
 DISTRO
 Dload
@@ -140,6 +142,7 @@ markwhen
 Marp
 matchdirs
 mcap
+mcopy
 medo
 microsoftonline
 minicom
@@ -203,6 +206,7 @@ rerere
 rerunfailures
 rmem
 rosbag
+RTTI
 rumdl
 runfiles
 rustup
@@ -231,6 +235,7 @@ sqlmodel
 sqltypes
 startwm
 startxfce
+syscall
 tamasfe
 termcolor
 tlsv
@@ -264,6 +269,7 @@ wslg
 wslu
 wslview
 Xferd
+xHCI
 xlarge
 xlink
 XMODIFIERS
