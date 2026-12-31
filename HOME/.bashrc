@@ -55,3 +55,4 @@ fi
 [ -f "$HOME/.secrets/env.sh" ] && source "$HOME/.secrets/env.sh"
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 # [ -d "/opt/ros" ] && source "$HOME/.ros/setup.sh"
+. "$HOME/.cargo/env"

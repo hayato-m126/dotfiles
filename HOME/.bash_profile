@@ -21,3 +21,4 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 fi
 
 source ~/.bashrc
+. "$HOME/.cargo/env"
