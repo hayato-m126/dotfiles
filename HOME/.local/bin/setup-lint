@@ -14,6 +14,19 @@ configs=(
     '.config/yamllint/config:.yamllint.yaml'
 )
 
+ci_workflow_dir='.github/workflows'
+ci_workflow_file="$ci_workflow_dir/ci.yaml"
+ci_workflow_alt_file="$ci_workflow_dir/ci.yml"
+
+if [[ (-e .github || -L .github) && ! -d .github ]]; then
+    printf 'Cannot create workflow directory: not a directory: %s/.github\n' "$repo_root" >&2
+    exit 1
+fi
+if [[ (-e $ci_workflow_dir || -L $ci_workflow_dir) && ! -d $ci_workflow_dir ]]; then
+    printf 'Cannot create workflow directory: not a directory: %s/%s\n' "$repo_root" "$ci_workflow_dir" >&2
+    exit 1
+fi
+
 if [[ -L .gitignore || (-e .gitignore && ! -f .gitignore) ]]; then
     printf 'Cannot update .gitignore: not a regular file: %s/.gitignore\n' "$repo_root" >&2
     exit 1
@@ -59,3 +72,23 @@ fi
 for config in "${configs[@]}"; do
     ln -sfn -- "$config_home/${config%%:*}" "${config#*:}"
 done
+
+if [[ ! -e $ci_workflow_file && ! -L $ci_workflow_file && ! -e $ci_workflow_alt_file && ! -L $ci_workflow_alt_file ]]; then
+    mkdir -p -- "$ci_workflow_dir"
+    cat <<'EOF' >"$ci_workflow_file"
+name: CI
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  ci:
+    uses: hayato-m126/.github/.github/workflows/ci.yaml@main
+EOF
+fi
